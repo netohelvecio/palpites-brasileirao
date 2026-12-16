@@ -1,5 +1,6 @@
 import type { RankingEntry } from '#services/ranking_service'
 import type { RoundScoreEntry } from './types.js'
+import { exactScoresLabel, ptsLabel } from './labels.js'
 
 export interface MatchFinishedInput {
   roundNumber: number
@@ -10,14 +11,6 @@ export interface MatchFinishedInput {
   roundScores: RoundScoreEntry[]
   seasonRanking: RankingEntry[]
   pointsMultiplier?: number
-}
-
-function ptsLabel(n: number): string {
-  return n === 1 ? '1 pt' : `${n} pts`
-}
-
-function exactScoresLabel(n: number): string {
-  return n === 1 ? '1 placar exato' : `${n} placares exatos`
 }
 
 export function matchFinishedMessage(input: MatchFinishedInput): string {

@@ -195,6 +195,7 @@ export class ScoreSchema extends BaseModel {
 
 export class SeasonSchema extends BaseModel {
   static $columns = [
+    'closedAt',
     'createdAt',
     'endsAt',
     'externalCompetitionCode',
@@ -207,6 +208,8 @@ export class SeasonSchema extends BaseModel {
     'year',
   ] as const
   $columns = SeasonSchema.$columns
+  @column.dateTime()
+  declare closedAt: DateTime | null
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
   @column.dateTime()

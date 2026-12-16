@@ -27,6 +27,10 @@ import {
   type MatchReminderInput,
 } from '#integrations/whatsapp/templates/match_reminder'
 import { tiePollMessage, type TiePollCandidate } from '#integrations/whatsapp/templates/tie_poll'
+import {
+  seasonClosedMessage,
+  type SeasonClosedInput,
+} from '#integrations/whatsapp/templates/season_closed'
 import { tieEmojiFallbackMessage } from '#integrations/whatsapp/templates/tie_emoji_fallback'
 
 @inject()
@@ -75,6 +79,10 @@ export default class WhatsAppNotifier {
 
   async notifyMatchReminder(input: MatchReminderInput): Promise<void> {
     await this.client.sendToGroup(matchReminderMessage(input))
+  }
+
+  async notifySeasonClosed(input: SeasonClosedInput): Promise<void> {
+    await this.client.sendToGroup(seasonClosedMessage(input))
   }
 
   async notifyTieCandidatesPoll(payload: {

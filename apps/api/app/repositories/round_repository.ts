@@ -1,5 +1,6 @@
 import { inject } from '@adonisjs/core'
 import { DateTime } from 'luxon'
+import type { TransactionClientContract } from '@adonisjs/lucid/types/database'
 import { RoundStatus } from '@palpites/shared'
 import Round from '#models/round'
 import BaseRepository from '#repositories/base_repository'
@@ -62,5 +63,17 @@ export default class RoundRepository extends BaseRepository<typeof Round> {
       })
       .orderBy('created_at', 'asc')
       .first()
+  }
+
+  async listUnfinishedNumbersBySeason(
+    seasonId: string,
+    trx: TransactionClientContract
+  ): Promise<number[]> {
+    const rounds = await Round.query({ client: trx })
+      .where('season_id', seasonId)
+      .whereNot('status', RoundStatus.FINISHED)
+      .orderBy('number', 'asc')
+      .select('number')
+    return rounds.map((round) => round.number)
   }
 }

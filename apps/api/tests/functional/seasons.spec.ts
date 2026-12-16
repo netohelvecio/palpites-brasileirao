@@ -1,4 +1,5 @@
 import { test } from '@japa/runner'
+import { DateTime } from 'luxon'
 import app from '@adonisjs/core/services/app'
 import testUtils from '@adonisjs/core/services/test_utils'
 import FootballDataClient from '#integrations/football_data/client'
@@ -40,6 +41,26 @@ test.group('Seasons', (group) => {
       .json({ isActive: true })
     res.assertStatus(200)
     assert.equal(res.body().isActive, true)
+  })
+
+  test('PATCH /seasons/:id não reativa season encerrada', async ({ client, assert }) => {
+    const season = await SeasonFactory.merge({ isActive: false, closedAt: DateTime.now() }).create()
+    const res = await client
+      .patch(`/api/v1/seasons/${season.id}`)
+      .headers(HEADERS)
+      .json({ isActive: true })
+    res.assertStatus(409)
+    await season.refresh()
+    assert.isFalse(season.isActive)
+  })
+
+  test('PATCH /seasons/:id edita o nome de season encerrada', async ({ client }) => {
+    const season = await SeasonFactory.merge({ isActive: false, closedAt: DateTime.now() }).create()
+    const res = await client
+      .patch(`/api/v1/seasons/${season.id}`)
+      .headers(HEADERS)
+      .json({ name: 'Brasileirão 2026 (encerrado)' })
+    res.assertStatus(200)
   })
 
   test('POST /seasons/:id/sync cria round + match da rodada atual', async ({ client, assert }) => {
