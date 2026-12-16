@@ -35,4 +35,7 @@ export default await Env.create(new URL('../', import.meta.url), {
   WHATSAPP_MODE: Env.schema.enum(['real', 'stub', 'disabled'] as const),
   WHATSAPP_GROUP_JID: Env.schema.string.optional(),
   WHATSAPP_AUTH_PATH: Env.schema.string(),
+
+  GEMINI_API_KEY: Env.schema.string.optional(),
+  GEMINI_MODEL: Env.schema.string.optional(),
 })

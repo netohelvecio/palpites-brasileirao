@@ -7,8 +7,8 @@ import BaseRepository from '#repositories/base_repository'
 export default class ScoreRepository extends BaseRepository<typeof Score> {
   protected model = Score
 
-  listBySeasonWithUser(seasonId: string) {
-    return Score.query().where('season_id', seasonId).preload('user')
+  listBySeasonWithUser(seasonId: string, trx?: TransactionClientContract) {
+    return Score.query({ client: trx }).where('season_id', seasonId).preload('user')
   }
 
   findByUserAndSeason(userId: string, seasonId: string, trx?: TransactionClientContract) {

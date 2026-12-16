@@ -47,6 +47,7 @@ export default defineConfig({
     () => import('@adonisjs/cors/cors_provider'),
     () => import('#providers/api_provider'),
     () => import('#providers/whatsapp_provider'),
+    () => import('#providers/ai_provider'),
   ],
 
   /*

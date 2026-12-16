@@ -61,6 +61,16 @@ export default class GuessRepository extends BaseRepository<typeof Guess> {
       })
   }
 
+  listFinishedBySeasonForWrapped(seasonId: string) {
+    return Guess.query()
+      .whereHas('match', (m) => {
+        m.where('status', MatchStatus.FINISHED).whereHas('round', (r) => {
+          r.where('season_id', seasonId)
+        })
+      })
+      .preload('match', (m) => m.preload('round'))
+  }
+
   async softDelete(guess: Guess) {
     guess.isDeleted = true
     await guess.save()

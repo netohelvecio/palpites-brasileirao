@@ -96,3 +96,16 @@ Variantes úteis:
 - `| grep -iE 'error|fail'` — filtrar erros
 
 > **Gotcha**: o `-f docker-compose.prod.yml` é obrigatório. O repo tem 3 compose files (`docker-compose.yml`, `docker-compose.prod.yml`, `docker-compose.local-prod.yml`) e em produção a stack só está definida no `.prod.yml` — sem o `-f` dá `no such service: api`.
+
+## 4. Configurar a IA da retrospectiva (Gemini)
+
+A API lê as variáveis de `/opt/palpites/apps/api/.env.production` (`env_file` do `docker-compose.prod.yml`). Para ligar a retrospectiva da temporada:
+
+```bash
+ssh -i ~/.ssh/palpites_actions deploy@147.15.112.59
+cd /opt/palpites
+nano apps/api/.env.production   # GEMINI_API_KEY=<chave do AI Studio>; GEMINI_MODEL=<modelo> só se o default não servir
+docker compose -f docker-compose.prod.yml up -d api
+```
+
+`up -d` recria o container e relê o `env_file` (um `restart` não relê). Sem `GEMINI_API_KEY`, `POST /seasons/:id/wrapped` devolve 503.
