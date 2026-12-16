@@ -33,6 +33,7 @@ router
     router.patch('/seasons/:id', [SeasonsController, 'update'])
     router.post('/seasons/:id/sync', [SeasonsController, 'sync'])
     router.post('/seasons/:id/close', [SeasonsController, 'close'])
+    router.post('/seasons/:id/wrapped', [SeasonsController, 'wrapped'])
 
     router.get('/seasons/:seasonId/rounds', [RoundsController, 'indexBySeason'])
     router.get('/rounds/:id', [RoundsController, 'show'])

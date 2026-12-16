@@ -171,6 +171,7 @@ export class ScoreSchema extends BaseModel {
     'totalPoints',
     'updatedAt',
     'userId',
+    'wrappedSentAt',
   ] as const
   $columns = ScoreSchema.$columns
   @column()
@@ -191,6 +192,8 @@ export class ScoreSchema extends BaseModel {
   declare updatedAt: DateTime
   @column()
   declare userId: string
+  @column.dateTime()
+  declare wrappedSentAt: DateTime | null
 }
 
 export class SeasonSchema extends BaseModel {
